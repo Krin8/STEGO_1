@@ -11,6 +11,13 @@ The new home for this project is:
 
 <https://github.com/Krin8/STEGO_1>
 
+This is the consolidated home for the user-owned STEGO work previously kept
+across `Stego-Chaos`, `stego`, and `STEGO_1`. Shared code is kept once in the
+appropriate route (`src/`, `src2/`, or `src_eagle/`); a record of what was
+combined and what remains separate is in [CONSOLIDATION.md](CONSOLIDATION.md).
+The earlier repositories remain unchanged as backups. Upstream and collaborator
+repositories are not copied into this one.
+
 This README is the setup guide for a fresh laptop. It assumes a clean clone and
 that large research assets are stored separately from Git.
 
