@@ -24,7 +24,8 @@ Start with the route that matches your goal:
 | `src2/` | Selected optimized P1 implementation. This is the recommended route for reproducing the packaged CT pipeline. |
 | `src_eagle/` | Separate EAGLE + BiomedCLIP experiment. It is not the same method as `src2`. |
 | `PROJECT_MAP/` | Role-based map of the historical source, experiments, diagnostics, reports, and artifacts. |
-| `audit/` | Research provenance and evaluation material. Some large run outputs are intentionally external. |
+| `audit/` | Local research provenance and full run outputs; many artifacts are intentionally ignored by Git. |
+| `reports/amos/` | Reader-friendly AMOS results guide and selected liver/spleen evaluation reports. |
 | `experiments/` | Locked experiment configurations and supporting code. |
 | `environment-windows.yml` | Conda environment for Windows/NVIDIA. |
 | `requirements-windows.txt` | Pip requirements for Windows/NVIDIA or a general Python virtual environment. |
@@ -38,6 +39,23 @@ The three segmentation routes must be kept separate when reporting results:
 the saved P1 experiment, the branch-only optimized P1 evaluator, and EAGLE use
 different heads, losses, or features. A result from one route must not be
 described as a result from another.
+
+## AMOS liver and spleen results
+
+Start with the [AMOS results guide](reports/amos/README.md). It explains what
+worked, what failed, and why the Round 33 test result and Round 36 head test
+must not be treated as the same pipeline. The detailed reports are:
+
+- [Round 33: one-time locked-test result](reports/amos/ROUND33_TEST.md)
+- [Round 36: whole-frame frozen-vs-trained-head comparison](reports/amos/ROUND36_DEVELOPMENT.md)
+
+The strongest prior test result used whole-frame clustering for liver and an
+anatomical ROI for spleen. Round 36 tested whole-frame clustering for both on
+development cases; its trained distillation head did not meet the declared
+improvement rule. Cluster formation is unsupervised, but cluster-to-organ
+mapping uses development labels, so these are label-assisted semantic results,
+not fully unsupervised semantic segmentation. Raw scans, labels, caches and
+prediction arrays are not included in this repository.
 
 ## 2. Hardware and software requirements
 
